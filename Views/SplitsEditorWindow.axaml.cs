@@ -31,7 +31,7 @@ public partial class SplitsEditorWindow : Window
         if (pathToOpen == null)
         {
             ShowFile();
-            SetStatus("New split file. Use \"Fill from speedrun.com…\" or type the title yourself.");
+            SetStatus("New split file. Use \"Fill from speedrun.com…\" or type the game and category yourself.");
         }
         else
         {
@@ -59,7 +59,8 @@ public partial class SplitsEditorWindow : Window
 
     private void ShowFile()
     {
-        TitleBox.Text = currentFile.Title;
+        NameBox.Text = currentFile.Name;
+        CategoryBox.Text = currentFile.Category;
         AttemptsBox.Text = currentFile.AttemptCount;
         WorldRecordRealBox.Text = currentFile.WorldRecordReal;
         WorldRecordGameBox.Text = currentFile.WorldRecordGame;
@@ -79,7 +80,8 @@ public partial class SplitsEditorWindow : Window
     {
         SplitGrid.CommitEdit();
 
-        currentFile.Title = TitleBox.Text ?? "";
+        currentFile.Name = NameBox.Text ?? "";
+        currentFile.Category = CategoryBox.Text ?? "";
         currentFile.AttemptCount = AttemptsBox.Text ?? "";
         currentFile.WorldRecordReal = WorldRecordRealBox.Text ?? "";
         currentFile.WorldRecordGame = WorldRecordGameBox.Text ?? "";
@@ -193,7 +195,7 @@ public partial class SplitsEditorWindow : Window
 
     private string MakeFileName()
     {
-        string name = string.IsNullOrWhiteSpace(TitleBox.Text) ? "splits" : TitleBox.Text.Trim();
+        string name = string.IsNullOrWhiteSpace(NameBox.Text) ? "splits" : NameBox.Text.Trim();
         char[] invalid = Path.GetInvalidFileNameChars();
         name = string.Concat(name.Select(letter => invalid.Contains(letter) ? '_' : letter));
         return name + ".json";
@@ -230,14 +232,15 @@ public partial class SplitsEditorWindow : Window
             return;
         }
 
-        currentFile.Title = result.Title;
+        currentFile.Name = result.Name;
+        currentFile.Category = result.Category;
         if (result.WorldRecordReal != null || result.WorldRecordGame != null)
         {
             currentFile.WorldRecordReal = result.WorldRecordReal ?? "";
             currentFile.WorldRecordGame = result.WorldRecordGame ?? "";
         }
         ShowFile();
-        SetStatus("Filled in the title" + (result.WorldRecordReal != null || result.WorldRecordGame != null ? " and world record." : "."));
+        SetStatus("Filled in the game and category" + (result.WorldRecordReal != null || result.WorldRecordGame != null ? " and world record." : "."));
     }
 
     // ---------- Split list buttons ----------

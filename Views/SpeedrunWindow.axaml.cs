@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using Avalonia.Controls;
@@ -147,13 +148,19 @@ public partial class SpeedrunWindow : Window
             return;
         }
 
-        string title = game.Name + " - " + category.Name;
+        // The category line is the category plus its subcategories and variables.
+        // A value that repeats one already there (PC and PC) is only shown once.
+        List<string> categoryParts = new List<string> { category.Name };
         Dictionary<string, string> choices = new Dictionary<string, string>();
         foreach ((SrcVariable variable, ComboBox box) in variableBoxes)
         {
             if (box.SelectedItem is SrcValue value)
             {
-                title += " - " + value.Label;
+                bool alreadyThere = categoryParts.Any(part => part.Equals(value.Label, StringComparison.OrdinalIgnoreCase));
+                if (!alreadyThere)
+                {
+                    categoryParts.Add(value.Label);
+                }
                 choices[variable.Id] = value.Id;
             }
         }
@@ -185,7 +192,7 @@ public partial class SpeedrunWindow : Window
             }
         }
 
-        Close(new SpeedrunResult(title, worldRecordReal, worldRecordGame));
+        Close(new SpeedrunResult(game.Name, string.Join(" - ", categoryParts), worldRecordReal, worldRecordGame));
     }
 
     private void CancelButton_Click(object? sender, RoutedEventArgs e)

@@ -20,8 +20,12 @@
     <!-- Main fields -->
     <WrapPanel Grid.Row="1">
       <StackPanel Margin="0,0,14,10" Spacing="4">
-        <TextBlock Text="Title (game - category)" />
-        <TextBox x:Name="TitleBox" Width="420" />
+        <TextBlock Text="Game" />
+        <TextBox x:Name="NameBox" Width="300" />
+      </StackPanel>
+      <StackPanel Margin="0,0,14,10" Spacing="4">
+        <TextBlock Text="Category (category - subcategories)" />
+        <TextBox x:Name="CategoryBox" Width="300" />
       </StackPanel>
       <StackPanel Margin="0,0,14,10" Spacing="4">
         <TextBlock Text="Attempts" />

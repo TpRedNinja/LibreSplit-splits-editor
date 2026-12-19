@@ -13,7 +13,9 @@ public class SplitFile
 {
     public JsonObject Root { get; private set; } = new JsonObject();
 
-    public string Title { get; set; } = "";
+    // LibreSplit reads the game from "name" and the category line from "category".
+    public string Name { get; set; } = "";
+    public string Category { get; set; } = "";
     public string AttemptCount { get; set; } = "0";
     public string StartDelay { get; set; } = "";
     public string WorldRecordReal { get; set; } = "";
@@ -44,7 +46,13 @@ public class SplitFile
 
         SplitFile file = new SplitFile();
         file.Root = root;
-        file.Title = ReadText(root["title"]);
+        // Older files (and files made by earlier versions of this editor) only have "title".
+        file.Name = ReadText(root["name"]);
+        if (file.Name.Length == 0)
+        {
+            file.Name = ReadText(root["title"]);
+        }
+        file.Category = ReadText(root["category"]);
         file.AttemptCount = ReadText(root["attempt_count"]);
         file.StartDelay = ReadText(root["start_delay"]);
         ReadTime(root["world_record"], out string worldRecordReal, out string worldRecordGame);
@@ -160,7 +168,9 @@ public class SplitFile
     {
         JsonObject root = (JsonObject)Root.DeepClone();
 
-        SetText(root, "title", Title);
+        SetText(root, "name", Name);
+        SetText(root, "category", Category);
+        root.Remove("title"); // "name" replaces it
         SetNumber(root, "attempt_count", AttemptCount);
         SetText(root, "start_delay", StartDelay);
         WriteTime(root, "world_record", WorldRecordReal, WorldRecordGame);
