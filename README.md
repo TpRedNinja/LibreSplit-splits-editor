@@ -1,0 +1,30 @@
+# LibreSplit Split Editor
+
+A small standalone Avalonia (C#) app for creating and editing LibreSplit split files (.json).
+It is not part of LibreSplit.
+
+## Run it
+
+You need the .NET SDK. Open a terminal in this folder and run:
+
+    dotnet run
+
+If the build complains that .NET 8 is missing, open LibreSplitEditor.csproj and change
+`net8.0` to the version `dotnet --version` shows (for example `net9.0`).
+
+To make a normal program you can launch:
+
+    dotnet publish -c Release -r linux-x64 --self-contained false -o publish
+
+## What it does
+
+- New / Open / Save / Save as. The file dialogs start in ~/.config/libresplit/splits when that folder exists.
+- Edit the title, attempts, world record, start delay, window size, theme and every split
+  (name, icon, time, best time, best segment, plus optional game time columns).
+- Add, duplicate, remove and reorder splits.
+- Fill from speedrun.com: search a game, pick a category and its subcategory variables, and it
+  writes the title as "Game - Category - Variable" and (optional) the current world record.
+- Times can be typed loosely (1:23.456, 01:02:03.5, 83.2). On save they become HH:MM:SS.mmmmmm.
+- Keys this editor does not know about are kept when you save an existing file.
+
+speedrun.com has no split lists, so the splits themselves are still typed by you.

@@ -1,0 +1,33 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="LibreSplitEditor.SpeedrunWindow"
+        Title="Fill from speedrun.com"
+        Width="520" Height="640" MinWidth="420" MinHeight="500"
+        WindowStartupLocation="CenterOwner">
+  <Grid RowDefinitions="Auto,Auto,*,Auto,Auto,Auto,Auto,Auto" Margin="16">
+
+    <TextBlock Grid.Row="0" Text="Game" FontWeight="SemiBold" Margin="0,0,0,4" />
+    <Grid Grid.Row="1" ColumnDefinitions="*,Auto" Margin="0,0,0,8">
+      <TextBox x:Name="SearchBox" Watermark="Search for a game…" KeyDown="SearchBox_KeyDown" />
+      <Button x:Name="SearchButton" Grid.Column="1" Content="Search" Margin="8,0,0,0" Click="SearchButton_Click" />
+    </Grid>
+
+    <ListBox x:Name="GameList" Grid.Row="2" Margin="0,0,0,12" SelectionChanged="GameList_SelectionChanged" />
+
+    <TextBlock Grid.Row="3" Text="Category" FontWeight="SemiBold" Margin="0,0,0,4" />
+    <ComboBox x:Name="CategoryBox" Grid.Row="4" HorizontalAlignment="Stretch" Margin="0,0,0,12"
+              SelectionChanged="CategoryBox_SelectionChanged" />
+
+    <StackPanel x:Name="VariablePanel" Grid.Row="5" Spacing="8" Margin="0,0,0,12" />
+
+    <CheckBox x:Name="WorldRecordCheck" Grid.Row="6" IsChecked="True"
+              Content="Also fill in the current world record time" Margin="0,0,0,8" />
+
+    <Grid Grid.Row="7" ColumnDefinitions="*,Auto,Auto">
+      <TextBlock x:Name="StatusText" VerticalAlignment="Center" TextWrapping="Wrap" Opacity="0.75" />
+      <Button x:Name="CancelButton" Grid.Column="1" Content="Cancel" Margin="8,0,0,0" Click="CancelButton_Click" />
+      <Button x:Name="ApplyButton" Grid.Column="2" Content="Use this" Margin="8,0,0,0" Click="ApplyButton_Click" />
+    </Grid>
+
+  </Grid>
+</Window>

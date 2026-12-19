@@ -1,0 +1,104 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        x:Class="LibreSplitEditor.MainWindow"
+        Title="LibreSplit Split Editor"
+        Width="1150" Height="720" MinWidth="760" MinHeight="520">
+
+  <Grid RowDefinitions="Auto,Auto,Auto,*,Auto" Margin="14">
+
+    <!-- File buttons -->
+    <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="8" Margin="0,0,0,14">
+      <Button Content="New" Click="NewButton_Click" />
+      <Button Content="Open…" Click="OpenButton_Click" />
+      <Button Content="Save" Click="SaveButton_Click" />
+      <Button Content="Save as…" Click="SaveAsButton_Click" />
+      <Button Content="Fill from speedrun.com…" Click="SpeedrunButton_Click" Margin="24,0,0,0" />
+    </StackPanel>
+
+    <!-- Main fields -->
+    <WrapPanel Grid.Row="1">
+      <StackPanel Margin="0,0,14,10" Spacing="4">
+        <TextBlock Text="Title (game - category)" />
+        <TextBox x:Name="TitleBox" Width="420" />
+      </StackPanel>
+      <StackPanel Margin="0,0,14,10" Spacing="4">
+        <TextBlock Text="Attempts" />
+        <TextBox x:Name="AttemptsBox" Width="90" />
+      </StackPanel>
+      <StackPanel Margin="0,0,14,10" Spacing="4">
+        <TextBlock Text="World record (real time)" />
+        <TextBox x:Name="WorldRecordRealBox" Width="190" Watermark="HH:MM:SS.mmmmmm" />
+      </StackPanel>
+      <StackPanel Margin="0,0,14,10" Spacing="4">
+        <TextBlock Text="World record (game time)" />
+        <TextBox x:Name="WorldRecordGameBox" Width="190" Watermark="HH:MM:SS.mmmmmm" />
+      </StackPanel>
+    </WrapPanel>
+
+    <!-- Less common fields -->
+    <Expander Grid.Row="2" Header="Window and other settings" Margin="0,0,0,10">
+      <WrapPanel Margin="0,8,0,0">
+        <StackPanel Margin="0,0,14,10" Spacing="4">
+          <TextBlock Text="Start delay" />
+          <TextBox x:Name="StartDelayBox" Width="190" Watermark="HH:MM:SS.mmmmmm" />
+        </StackPanel>
+        <StackPanel Margin="0,0,14,10" Spacing="4">
+          <TextBlock Text="Comparison method" />
+          <TextBox x:Name="ComparisonBox" Width="130" />
+        </StackPanel>
+        <StackPanel Margin="0,0,14,10" Spacing="4">
+          <TextBlock Text="Window width" />
+          <TextBox x:Name="WindowWidthBox" Width="110" />
+        </StackPanel>
+        <StackPanel Margin="0,0,14,10" Spacing="4">
+          <TextBlock Text="Window height" />
+          <TextBox x:Name="WindowHeightBox" Width="110" />
+        </StackPanel>
+        <StackPanel Margin="0,0,14,10" Spacing="4">
+          <TextBlock Text="Theme" />
+          <TextBox x:Name="ThemeBox" Width="170" />
+        </StackPanel>
+        <StackPanel Margin="0,0,14,10" Spacing="4">
+          <TextBlock Text="Theme variant" />
+          <TextBox x:Name="ThemeVariantBox" Width="170" />
+        </StackPanel>
+      </WrapPanel>
+    </Expander>
+
+    <!-- Splits -->
+    <Grid Grid.Row="3" RowDefinitions="Auto,*">
+      <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="8" Margin="0,0,0,8">
+        <Button Content="Add split" Click="AddSplitButton_Click" />
+        <Button Content="Duplicate" Click="DuplicateSplitButton_Click" />
+        <Button Content="Remove" Click="RemoveSplitButton_Click" />
+        <Button Content="Move up" Click="MoveUpButton_Click" Margin="16,0,0,0" />
+        <Button Content="Move down" Click="MoveDownButton_Click" />
+        <CheckBox x:Name="GameTimeCheck" Content="Show game time columns" Margin="16,0,0,0"
+                  IsCheckedChanged="GameTimeCheck_Changed" />
+      </StackPanel>
+
+      <DataGrid x:Name="SplitGrid" Grid.Row="1"
+                AutoGenerateColumns="False"
+                CanUserResizeColumns="True"
+                CanUserReorderColumns="False"
+                GridLinesVisibility="All"
+                SelectionMode="Single">
+        <DataGrid.Columns>
+          <DataGridTextColumn Header="Split name" Binding="{Binding Title}" Width="2*" />
+          <DataGridTextColumn Header="Icon (path or URL)" Binding="{Binding Icon}" Width="*" />
+          <DataGridTextColumn Header="Time" Binding="{Binding TimeReal}" Width="170" />
+          <DataGridTextColumn Header="Time (game)" Binding="{Binding TimeGame}" Width="170" />
+          <DataGridTextColumn Header="Best time" Binding="{Binding BestTimeReal}" Width="170" />
+          <DataGridTextColumn Header="Best time (game)" Binding="{Binding BestTimeGame}" Width="170" />
+          <DataGridTextColumn Header="Best segment" Binding="{Binding BestSegmentReal}" Width="170" />
+          <DataGridTextColumn Header="Best segment (game)" Binding="{Binding BestSegmentGame}" Width="170" />
+        </DataGrid.Columns>
+      </DataGrid>
+    </Grid>
+
+    <!-- Status line -->
+    <TextBlock x:Name="StatusText" Grid.Row="4" Margin="0,10,0,0" Opacity="0.75" TextWrapping="Wrap" />
+
+  </Grid>
+</Window>
