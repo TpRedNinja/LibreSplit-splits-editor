@@ -139,8 +139,11 @@ public partial class LayoutEditorWindow : Window
             return;
         }
 
-        currentFile.Components.Move(oldIndex, newIndex);
+        // Remove and insert again: the grid does not always redraw after a Move.
+        currentFile.Components.RemoveAt(oldIndex);
+        currentFile.Components.Insert(newIndex, component);
         ComponentGrid.SelectedItem = component;
+        ComponentGrid.ScrollIntoView(component, null);
     }
 
     // ---------- Settings ----------

@@ -28,7 +28,7 @@
                   GridLinesVisibility="All" SelectionMode="Single"
                   SelectionChanged="ComponentGrid_SelectionChanged">
           <DataGrid.Columns>
-            <DataGridCheckBoxColumn Header="On" Binding="{Binding Enabled}" Width="60" />
+            <DataGridCheckBoxColumn Header="On" Binding="{Binding Enabled}" Width="70" />
             <DataGridTextColumn Header="Component" Binding="{Binding Name}" Width="*" />
           </DataGrid.Columns>
         </DataGrid>
