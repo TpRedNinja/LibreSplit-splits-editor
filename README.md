@@ -33,6 +33,16 @@ speedrun.com has no split lists, so the splits themselves are still typed by you
 
 - `Models/` - the split file data (`SplitFile`, `SplitRow`) and the speedrun.com data classes.
 - `Services/` - talking to speedrun.com (`SpeedrunApi`) and time text handling (`TimeFormat`).
-- `Views/` - the windows (`MainWindow`, `SpeedrunWindow`).
+- `Views/` - the windows: `StartWindow` (pick what to edit), `SplitsEditorWindow`, `ThemeEditorWindow`, `LayoutEditorWindow`, `SpeedrunWindow`.
 - `App.axaml`, `Program.cs` - app startup.
 - `Assets/` - the app icon (SVG plus 256, 128, 64 and 32 px PNGs).
+
+## Themes and layouts
+
+The start window asks what you want to edit: a splits file, a theme (`.css`) or a layout (`.json`).
+File pickers open in `~/.config/libresplit/splits`, `themes` and `layouts`.
+
+- **Theme editor**: color pickers for the timer states (ahead, behind, gold, paused...) plus a CSS text box.
+  Saving writes `~/.config/libresplit/themes/<name>/<name>.css` (or `<name>-<variant>.css`). Your own CSS is kept;
+  the colors live in a marked block at the end of the file. Then set "Theme name" in LibreSplit's settings.
+- **Layout editor**: a table of components (on/off, order) and a key/value table of each component's settings.

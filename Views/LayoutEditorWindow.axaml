@@ -1,0 +1,59 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="LibreSplitEditor.LayoutEditorWindow"
+        Icon="/Assets/icon-256.png"
+        Title="LibreSplit Layout Editor"
+        Width="1000" Height="650" MinWidth="700" MinHeight="450">
+
+  <Grid RowDefinitions="Auto,*,Auto" Margin="14">
+
+    <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="8" Margin="0,0,0,12">
+      <Button Content="Save" Click="SaveButton_Click" />
+      <Button Content="Save as…" Click="SaveAsButton_Click" />
+    </StackPanel>
+
+    <Grid Grid.Row="1" ColumnDefinitions="*,14,*">
+
+      <!-- Components -->
+      <Grid Grid.Column="0" RowDefinitions="Auto,Auto,*">
+        <TextBlock Grid.Row="0" Text="Components (top to bottom, as they appear in the window)" Margin="0,0,0,6" />
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="8" Margin="0,0,0,8">
+          <ComboBox x:Name="NewComponentBox" Width="170" />
+          <Button Content="Add" Click="AddComponentButton_Click" />
+          <Button Content="Remove" Click="RemoveComponentButton_Click" />
+          <Button Content="Move up" Click="MoveUpButton_Click" Margin="12,0,0,0" />
+          <Button Content="Move down" Click="MoveDownButton_Click" />
+        </StackPanel>
+        <DataGrid x:Name="ComponentGrid" Grid.Row="2" AutoGenerateColumns="False"
+                  GridLinesVisibility="All" SelectionMode="Single"
+                  SelectionChanged="ComponentGrid_SelectionChanged">
+          <DataGrid.Columns>
+            <DataGridCheckBoxColumn Header="On" Binding="{Binding Enabled}" Width="60" />
+            <DataGridTextColumn Header="Component" Binding="{Binding Name}" Width="*" />
+          </DataGrid.Columns>
+        </DataGrid>
+      </Grid>
+
+      <!-- Settings of the selected component -->
+      <Grid Grid.Column="2" RowDefinitions="Auto,Auto,*">
+        <TextBlock x:Name="SettingsHeader" Grid.Row="0" Text="Settings" Margin="0,0,0,6" />
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="8" Margin="0,0,0,8">
+          <Button Content="Add setting" Click="AddSettingButton_Click" />
+          <Button Content="Remove setting" Click="RemoveSettingButton_Click" />
+        </StackPanel>
+        <DataGrid x:Name="SettingsGrid" Grid.Row="2" AutoGenerateColumns="False"
+                  GridLinesVisibility="All" SelectionMode="Single">
+          <DataGrid.Columns>
+            <DataGridTextColumn Header="Setting" Binding="{Binding Key}" Width="*" />
+            <DataGridTextColumn Header="Value" Binding="{Binding Value}" Width="*" />
+            <DataGridTextColumn Header="Type" Binding="{Binding KindName}" Width="140" IsReadOnly="True" />
+          </DataGrid.Columns>
+        </DataGrid>
+      </Grid>
+
+    </Grid>
+
+    <TextBlock x:Name="StatusText" Grid.Row="2" Margin="0,10,0,0" Opacity="0.75" TextWrapping="Wrap" />
+
+  </Grid>
+</Window>

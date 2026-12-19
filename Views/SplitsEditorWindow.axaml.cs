@@ -9,9 +9,9 @@ using Avalonia.Platform.Storage;
 
 namespace LibreSplitEditor;
 
-public partial class MainWindow : Window
+public partial class SplitsEditorWindow : Window
 {
-    // Grid columns that show game time (see MainWindow.axaml).
+    // Grid columns that show game time (see SplitsEditorWindow.axaml).
     private static readonly int[] gameTimeColumns = { 3, 5, 7 };
 
     private static readonly FilePickerFileType splitFileType = new FilePickerFileType("Split files (JSON)")
@@ -22,12 +22,37 @@ public partial class MainWindow : Window
     private SplitFile currentFile = new SplitFile();
     private string? currentPath = null;
 
-    public MainWindow()
+    // pathToOpen is the split file to load, or null to start with a new empty one.
+    public SplitsEditorWindow(string? pathToOpen)
     {
         InitializeComponent();
         SetGameTimeColumnsVisible(false);
-        ShowFile();
-        SetStatus("New split file. Use \"Fill from speedrun.com…\" or type the title yourself.");
+
+        if (pathToOpen == null)
+        {
+            ShowFile();
+            SetStatus("New split file. Use \"Fill from speedrun.com…\" or type the title yourself.");
+        }
+        else
+        {
+            LoadFromPath(pathToOpen);
+        }
+    }
+
+    private void LoadFromPath(string path)
+    {
+        try
+        {
+            currentFile = SplitFile.Load(path);
+            currentPath = path;
+            ShowFile();
+            SetStatus("Opened " + path);
+        }
+        catch (Exception ex)
+        {
+            ShowFile();
+            SetStatus("Could not open the file: " + ex.Message);
+        }
     }
 
     // ---------- Moving data between the file and the controls ----------
@@ -110,18 +135,7 @@ public partial class MainWindow : Window
             return;
         }
 
-        string path = files[0].Path.LocalPath;
-        try
-        {
-            currentFile = SplitFile.Load(path);
-            currentPath = path;
-            ShowFile();
-            SetStatus("Opened " + path);
-        }
-        catch (Exception ex)
-        {
-            SetStatus("Could not open the file: " + ex.Message);
-        }
+        LoadFromPath(files[0].Path.LocalPath);
     }
 
     private async void SaveButton_Click(object? sender, RoutedEventArgs e)

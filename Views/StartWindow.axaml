@@ -1,0 +1,41 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="LibreSplitEditor.StartWindow"
+        Icon="/Assets/icon-256.png"
+        Title="LibreSplit Editor"
+        Width="460" Height="360" CanResize="False"
+        WindowStartupLocation="CenterScreen">
+
+  <StackPanel Margin="24" Spacing="18">
+
+    <TextBlock Text="What do you want to edit?" FontSize="20" FontWeight="SemiBold" />
+
+    <Grid ColumnDefinitions="*,Auto,Auto" RowDefinitions="Auto,Auto,Auto" RowSpacing="14" ColumnSpacing="8">
+
+      <StackPanel Grid.Row="0" Grid.Column="0" VerticalAlignment="Center">
+        <TextBlock Text="Splits file" FontWeight="SemiBold" />
+        <TextBlock Text="Splits, times, title, world record" Opacity="0.7" FontSize="12" />
+      </StackPanel>
+      <Button Grid.Row="0" Grid.Column="1" Content="New" Width="80" Click="NewSplitsButton_Click" />
+      <Button Grid.Row="0" Grid.Column="2" Content="Open…" Width="80" Click="OpenSplitsButton_Click" />
+
+      <StackPanel Grid.Row="1" Grid.Column="0" VerticalAlignment="Center">
+        <TextBlock Text="Theme" FontWeight="SemiBold" />
+        <TextBlock Text="Colors and CSS (.css)" Opacity="0.7" FontSize="12" />
+      </StackPanel>
+      <Button Grid.Row="1" Grid.Column="1" Content="New" Width="80" Click="NewThemeButton_Click" />
+      <Button Grid.Row="1" Grid.Column="2" Content="Open…" Width="80" Click="OpenThemeButton_Click" />
+
+      <StackPanel Grid.Row="2" Grid.Column="0" VerticalAlignment="Center">
+        <TextBlock Text="Layout" FontWeight="SemiBold" />
+        <TextBlock Text="Which components show, and their settings" Opacity="0.7" FontSize="12" />
+      </StackPanel>
+      <Button Grid.Row="2" Grid.Column="1" Content="New" Width="80" Click="NewLayoutButton_Click" />
+      <Button Grid.Row="2" Grid.Column="2" Content="Open…" Width="80" Click="OpenLayoutButton_Click" />
+
+    </Grid>
+
+    <TextBlock x:Name="StatusText" TextWrapping="Wrap" Opacity="0.75" />
+
+  </StackPanel>
+</Window>

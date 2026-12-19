@@ -1,0 +1,51 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="LibreSplitEditor.ThemeEditorWindow"
+        Icon="/Assets/icon-256.png"
+        Title="LibreSplit Theme Editor"
+        Width="1000" Height="700" MinWidth="700" MinHeight="480">
+
+  <Grid RowDefinitions="Auto,Auto,*,Auto" Margin="14">
+
+    <!-- Where the theme is saved -->
+    <WrapPanel Grid.Row="0" Margin="0,0,0,10">
+      <StackPanel Margin="0,0,14,6" Spacing="4">
+        <TextBlock Text="Theme name" />
+        <TextBox x:Name="NameBox" Width="200" />
+      </StackPanel>
+      <StackPanel Margin="0,0,14,6" Spacing="4">
+        <TextBlock Text="Variant (optional)" />
+        <TextBox x:Name="VariantBox" Width="160" />
+      </StackPanel>
+      <Button Content="Save" VerticalAlignment="Bottom" Margin="0,0,8,6" Click="SaveButton_Click" />
+    </WrapPanel>
+
+    <TextBlock x:Name="PathText" Grid.Row="1" Opacity="0.7" Margin="0,0,0,10" TextWrapping="Wrap" />
+
+    <Grid Grid.Row="2" ColumnDefinitions="340,14,*">
+
+      <!-- Color pickers -->
+      <Border Grid.Column="0" BorderThickness="1" BorderBrush="#44808080" CornerRadius="6" Padding="10">
+        <Grid RowDefinitions="Auto,Auto,*">
+          <CheckBox x:Name="UseColorsCheck" Grid.Row="0" Content="Use these colors in the theme" IsChecked="True" />
+          <TextBlock Grid.Row="1" Opacity="0.7" FontSize="12" TextWrapping="Wrap" Margin="0,4,0,8"
+                     Text="The colors are written as a block at the end of the CSS file. Rules you type in the CSS box are kept." />
+          <ScrollViewer Grid.Row="2">
+            <StackPanel x:Name="ColorPanel" Spacing="8" />
+          </ScrollViewer>
+        </Grid>
+      </Border>
+
+      <!-- CSS text -->
+      <Grid Grid.Column="2" RowDefinitions="Auto,*">
+        <TextBlock Grid.Row="0" Text="CSS (everything except the colors block)" Margin="0,0,0,4" />
+        <TextBox x:Name="CssBox" Grid.Row="1" AcceptsReturn="True" AcceptsTab="True"
+                 FontFamily="monospace" TextWrapping="NoWrap" />
+      </Grid>
+
+    </Grid>
+
+    <TextBlock x:Name="StatusText" Grid.Row="3" Margin="0,10,0,0" Opacity="0.75" TextWrapping="Wrap" />
+
+  </Grid>
+</Window>
