@@ -28,3 +28,10 @@ To make a normal program you can launch:
 - Keys this editor does not know about are kept when you save an existing file.
 
 speedrun.com has no split lists, so the splits themselves are still typed by you.
+
+## Project layout
+
+- `Models/` - the split file data (`SplitFile`, `SplitRow`) and the speedrun.com data classes.
+- `Services/` - talking to speedrun.com (`SpeedrunApi`) and time text handling (`TimeFormat`).
+- `Views/` - the windows (`MainWindow`, `SpeedrunWindow`).
+- `App.axaml`, `Program.cs` - app startup.
