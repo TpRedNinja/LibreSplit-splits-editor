@@ -108,10 +108,10 @@ public static class SpeedrunApi
 
     // Looks up the world record for a category with the chosen subcategory values.
     // variableChoices maps variable id to value id. Returns null when nobody has a run there.
-    public static async Task<(string? Real, string? Game)?> GetWorldRecordAsync(
+    public static async Task<(string? Real, string? Game, string? Holder)?> GetWorldRecordAsync(
         string gameId, string categoryId, Dictionary<string, string> variableChoices)
     {
-        string url = $"{BaseUrl}/leaderboards/{gameId}/category/{categoryId}?top=1";
+        string url = $"{BaseUrl}/leaderboards/{gameId}/category/{categoryId}?top=1&embed=players";
         foreach (KeyValuePair<string, string> choice in variableChoices)
         {
             url += $"&var-{choice.Key}={choice.Value}";
@@ -146,7 +146,33 @@ public static class SpeedrunApi
             gameText = TimeFormat.FromSeconds(gameTime);
         }
 
-        return (realText, gameText);
+        return (realText, gameText, ReadHolder(document.RootElement.GetProperty("data")));
+    }
+
+    // The record holder's name, from the embedded players of the leaderboard.
+    // A registered user has "names.international"; a guest only has "name".
+    private static string? ReadHolder(JsonElement data)
+    {
+        if (!data.TryGetProperty("players", out JsonElement players)
+            || !players.TryGetProperty("data", out JsonElement list)
+            || list.ValueKind != JsonValueKind.Array
+            || list.GetArrayLength() == 0)
+        {
+            return null;
+        }
+
+        JsonElement first = list[0];
+        if (first.TryGetProperty("names", out JsonElement names)
+            && names.TryGetProperty("international", out JsonElement international)
+            && international.ValueKind == JsonValueKind.String)
+        {
+            return international.GetString();
+        }
+        if (first.TryGetProperty("name", out JsonElement guest) && guest.ValueKind == JsonValueKind.String)
+        {
+            return guest.GetString();
+        }
+        return null;
     }
 
     private static double ReadSeconds(JsonElement times, string name)

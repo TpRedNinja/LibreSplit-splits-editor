@@ -64,6 +64,7 @@ public partial class SplitsEditorWindow : Window
         AttemptsBox.Text = currentFile.AttemptCount;
         WorldRecordRealBox.Text = currentFile.WorldRecordReal;
         WorldRecordGameBox.Text = currentFile.WorldRecordGame;
+        WorldRecordHolderBox.Text = currentFile.WorldRecordHolder;
         StartDelayBox.Text = currentFile.StartDelay;
         ComparisonBox.Text = currentFile.ComparisonMethod;
         WindowWidthBox.Text = currentFile.Width;
@@ -85,6 +86,7 @@ public partial class SplitsEditorWindow : Window
         currentFile.AttemptCount = AttemptsBox.Text ?? "";
         currentFile.WorldRecordReal = WorldRecordRealBox.Text ?? "";
         currentFile.WorldRecordGame = WorldRecordGameBox.Text ?? "";
+        currentFile.WorldRecordHolder = WorldRecordHolderBox.Text ?? "";
         currentFile.StartDelay = StartDelayBox.Text ?? "";
         currentFile.ComparisonMethod = ComparisonBox.Text ?? "";
         currentFile.Width = WindowWidthBox.Text ?? "";
@@ -238,6 +240,7 @@ public partial class SplitsEditorWindow : Window
         {
             currentFile.WorldRecordReal = result.WorldRecordReal ?? "";
             currentFile.WorldRecordGame = result.WorldRecordGame ?? "";
+            currentFile.WorldRecordHolder = result.WorldRecordHolder ?? "";
         }
         ShowFile();
         SetStatus("Filled in the game and category" + (result.WorldRecordReal != null || result.WorldRecordGame != null ? " and world record." : "."));

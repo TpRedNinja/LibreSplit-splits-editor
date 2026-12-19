@@ -20,6 +20,7 @@ public class SplitFile
     public string StartDelay { get; set; } = "";
     public string WorldRecordReal { get; set; } = "";
     public string WorldRecordGame { get; set; } = "";
+    public string WorldRecordHolder { get; set; } = "";
     public string ComparisonMethod { get; set; } = "";
     public string Width { get; set; } = "";
     public string Height { get; set; } = "";
@@ -58,6 +59,7 @@ public class SplitFile
         ReadTime(root["world_record"], out string worldRecordReal, out string worldRecordGame);
         file.WorldRecordReal = worldRecordReal;
         file.WorldRecordGame = worldRecordGame;
+        file.WorldRecordHolder = ReadText(root["world_record_holder"]);
         file.ComparisonMethod = ReadText(root["comparison_method"]);
         file.Width = ReadText(root["width"]);
         file.Height = ReadText(root["height"]);
@@ -174,6 +176,7 @@ public class SplitFile
         SetNumber(root, "attempt_count", AttemptCount);
         SetText(root, "start_delay", StartDelay);
         WriteTime(root, "world_record", WorldRecordReal, WorldRecordGame);
+        SetText(root, "world_record_holder", WorldRecordHolder);
         SetNumber(root, "comparison_method", ComparisonMethod);
         SetNumber(root, "width", Width);
         SetNumber(root, "height", Height);

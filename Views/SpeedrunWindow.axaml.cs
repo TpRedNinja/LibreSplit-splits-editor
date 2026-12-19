@@ -167,6 +167,7 @@ public partial class SpeedrunWindow : Window
 
         string? worldRecordReal = null;
         string? worldRecordGame = null;
+        string? worldRecordHolder = null;
 
         if (WorldRecordCheck.IsChecked == true)
         {
@@ -179,6 +180,7 @@ public partial class SpeedrunWindow : Window
                 {
                     worldRecordReal = found.Value.Real;
                     worldRecordGame = found.Value.Game;
+                    worldRecordHolder = found.Value.Holder;
                 }
             }
             catch (Exception ex)
@@ -192,7 +194,7 @@ public partial class SpeedrunWindow : Window
             }
         }
 
-        Close(new SpeedrunResult(game.Name, string.Join(" - ", categoryParts), worldRecordReal, worldRecordGame));
+        Close(new SpeedrunResult(game.Name, string.Join(" - ", categoryParts), worldRecordReal, worldRecordGame, worldRecordHolder));
     }
 
     private void CancelButton_Click(object? sender, RoutedEventArgs e)

@@ -33,4 +33,4 @@ public class SrcGame
 
 // What the speedrun.com window hands back to the main window.
 // The world record fields are null when no record was fetched.
-public record SpeedrunResult(string Name, string Category, string? WorldRecordReal, string? WorldRecordGame);
+public record SpeedrunResult(string Name, string Category, string? WorldRecordReal, string? WorldRecordGame, string? WorldRecordHolder);

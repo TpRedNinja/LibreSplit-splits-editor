@@ -39,6 +39,10 @@
         <TextBlock Text="World record (game time)" />
         <TextBox x:Name="WorldRecordGameBox" Width="190" Watermark="HH:MM:SS.mmmmmm" />
       </StackPanel>
+      <StackPanel Margin="0,0,14,10" Spacing="4">
+        <TextBlock Text="World record holder" />
+        <TextBox x:Name="WorldRecordHolderBox" Width="190" />
+      </StackPanel>
     </WrapPanel>
 
     <!-- Less common fields -->
