@@ -3,7 +3,17 @@
 A small standalone Avalonia (C#) app for creating and editing LibreSplit split files (.json).
 It is not part of LibreSplit.
 
-## Run it
+## Download (no terminal needed)
+
+Go to the [latest release](https://github.com/TpRedNinja/libresplit-splits-editor/releases/latest) and download
+`LibreSplit-Editor-x86_64.AppImage`. It runs on most 64-bit Linux desktops and needs nothing else installed.
+
+1. Right-click the file, open Properties, Permissions, and tick "Is executable" (the wording differs between desktops).
+2. Double-click it.
+
+To get it in your application menu, use a tool such as AppImageLauncher, or move the file somewhere permanent first.
+
+## Run it from source
 
 You need the .NET SDK. Open a terminal in this folder and run:
 

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=LibreSplit Editor
+Comment=Edit LibreSplit split files, themes and layouts
+Exec=LibreSplitEditor
+Icon=libresplit-editor
+Categories=Utility;
+Terminal=false
+StartupWMClass=LibreSplitEditor

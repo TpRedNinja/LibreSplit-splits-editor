@@ -1,0 +1,61 @@
+name: Release
+
+# Builds a double-click AppImage and attaches it to a GitHub release.
+# Publish a release by pushing a tag that starts with v, for example v1.0.0.
+# You can also run it by hand from the Actions tab (it then only builds, no release).
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  appimage:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Publish (self-contained, so users need no .NET)
+        run: >
+          dotnet publish LibreSplitEditor.csproj -c Release -r linux-x64
+          --self-contained true
+          -p:InvariantGlobalization=true
+          -o publish
+
+      - name: Build the AppDir
+        run: |
+          mkdir -p AppDir/usr/bin AppDir/usr/share/icons/hicolor/256x256/apps
+          cp -r publish/. AppDir/usr/bin/
+          chmod +x AppDir/usr/bin/LibreSplitEditor
+          cp packaging/AppRun AppDir/AppRun
+          chmod +x AppDir/AppRun
+          cp packaging/libresplit-editor.desktop AppDir/libresplit-editor.desktop
+          cp Assets/icon-256.png AppDir/libresplit-editor.png
+          cp Assets/icon-256.png AppDir/.DirIcon
+          cp Assets/icon-256.png AppDir/usr/share/icons/hicolor/256x256/apps/libresplit-editor.png
+
+      - name: Build the AppImage
+        run: |
+          wget -q -O appimagetool https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-x86_64.AppImage
+          chmod +x appimagetool
+          ARCH=x86_64 ./appimagetool --appimage-extract-and-run AppDir LibreSplit-Editor-x86_64.AppImage
+          ls -la LibreSplit-Editor-x86_64.AppImage
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LibreSplit-Editor-x86_64.AppImage
+          path: LibreSplit-Editor-x86_64.AppImage
+
+      - name: Attach to the release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: LibreSplit-Editor-x86_64.AppImage
+          generate_release_notes: true
