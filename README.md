@@ -35,3 +35,4 @@ speedrun.com has no split lists, so the splits themselves are still typed by you
 - `Services/` - talking to speedrun.com (`SpeedrunApi`) and time text handling (`TimeFormat`).
 - `Views/` - the windows (`MainWindow`, `SpeedrunWindow`).
 - `App.axaml`, `Program.cs` - app startup.
+- `Assets/` - the app icon (SVG plus 256, 128, 64 and 32 px PNGs).
