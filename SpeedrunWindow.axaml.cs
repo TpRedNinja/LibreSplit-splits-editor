@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using System.Threading;
+using System.Threading.Tasks;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
@@ -11,9 +13,63 @@ public partial class SpeedrunWindow : Window
     // One drop-down per subcategory variable of the chosen category.
     private readonly List<(SrcVariable Variable, ComboBox Box)> variableBoxes = new List<(SrcVariable, ComboBox)>();
 
+    // Used to wait a moment after typing, and to drop a search when the text has changed again.
+    private CancellationTokenSource? searchDelay;
+
     public SpeedrunWindow()
     {
         InitializeComponent();
+
+        // Search while typing: every change to the text restarts a short timer.
+        SearchBox.PropertyChanged += (sender, e) =>
+        {
+            if (e.Property == TextBox.TextProperty)
+            {
+                SearchWhileTyping();
+            }
+        };
+    }
+
+    private async void SearchWhileTyping()
+    {
+        searchDelay?.Cancel();
+        searchDelay = new CancellationTokenSource();
+        CancellationToken token = searchDelay.Token;
+
+        string text = SearchBox.Text?.Trim() ?? "";
+        if (text.Length < 2)
+        {
+            return;
+        }
+
+        try
+        {
+            await Task.Delay(400, token);
+            await RunSearchAsync(text, token);
+        }
+        catch (OperationCanceledException)
+        {
+            // The text changed again, so a newer search replaces this one.
+        }
+    }
+
+    private async Task RunSearchAsync(string text, CancellationToken token)
+    {
+        try
+        {
+            StatusText.Text = "Searching…";
+            List<SrcGame> games = await SpeedrunApi.SearchGamesAsync(text, token);
+            GameList.ItemsSource = games;
+            StatusText.Text = games.Count == 0 ? "No games found." : "";
+        }
+        catch (OperationCanceledException)
+        {
+            throw;
+        }
+        catch (Exception ex)
+        {
+            StatusText.Text = "Search failed: " + ex.Message;
+        }
     }
 
     private void SearchBox_KeyDown(object? sender, KeyEventArgs e)
@@ -26,6 +82,9 @@ public partial class SpeedrunWindow : Window
 
     private async void SearchButton_Click(object? sender, RoutedEventArgs e)
     {
+        searchDelay?.Cancel();
+        searchDelay = new CancellationTokenSource();
+
         string text = SearchBox.Text?.Trim() ?? "";
         if (text.Length == 0)
         {
@@ -34,13 +93,10 @@ public partial class SpeedrunWindow : Window
 
         try
         {
-            StatusText.Text = "Searching…";
-            GameList.ItemsSource = await SpeedrunApi.SearchGamesAsync(text);
-            StatusText.Text = "";
+            await RunSearchAsync(text, searchDelay.Token);
         }
-        catch (Exception ex)
+        catch (OperationCanceledException)
         {
-            StatusText.Text = "Search failed: " + ex.Message;
         }
     }
 

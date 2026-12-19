@@ -8,7 +8,7 @@
 
     <TextBlock Grid.Row="0" Text="Game" FontWeight="SemiBold" Margin="0,0,0,4" />
     <Grid Grid.Row="1" ColumnDefinitions="*,Auto" Margin="0,0,0,8">
-      <TextBox x:Name="SearchBox" Watermark="Search for a game…" KeyDown="SearchBox_KeyDown" />
+      <TextBox x:Name="SearchBox" Watermark="Start typing a game name…" KeyDown="SearchBox_KeyDown" />
       <Button x:Name="SearchButton" Grid.Column="1" Content="Search" Margin="8,0,0,0" Click="SearchButton_Click" />
     </Grid>
 

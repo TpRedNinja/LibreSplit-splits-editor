@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Net.Http;
+using System.Threading;
 using System.Text.Json;
 using System.Threading.Tasks;
 
@@ -55,10 +56,10 @@ public static class SpeedrunApi
     }
 
     // Searches games by name and brings their categories and subcategory variables along.
-    public static async Task<List<SrcGame>> SearchGamesAsync(string name)
+    public static async Task<List<SrcGame>> SearchGamesAsync(string name, CancellationToken cancelToken)
     {
         string url = BaseUrl + "/games?max=20&embed=categories.variables&name=" + Uri.EscapeDataString(name);
-        using JsonDocument document = JsonDocument.Parse(await client.GetStringAsync(url));
+        using JsonDocument document = JsonDocument.Parse(await client.GetStringAsync(url, cancelToken));
 
         List<SrcGame> games = new List<SrcGame>();
         foreach (JsonElement gameElement in document.RootElement.GetProperty("data").EnumerateArray())
