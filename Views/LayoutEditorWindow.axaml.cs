@@ -14,7 +14,7 @@ public partial class LayoutEditorWindow : Window
     // If you add a new component to LibreSplit, add its name here too.
     private static readonly string[] knownComponents =
     {
-        "title", "splits", "timer", "detailed-timer", "prev-segment", "best-sum", "run-predict", "pb", "wr"
+        "title", "splits", "timer", "detailed-timer", "prev-segment", "best-sum", "run-predict", "pb", "wr", "current-comparison"
     };
 
     private static readonly FilePickerFileType layoutFileType = new FilePickerFileType("Layout files (JSON)")

@@ -154,6 +154,16 @@ public partial class SplitsEditorWindow : Window
         }
     }
 
+    private void HistoryButton_Click(object? sender, RoutedEventArgs e)
+    {
+        if (currentPath == null)
+        {
+            SetStatus("Save the splits file first, so the editor knows where its run history is.");
+            return;
+        }
+        new RunHistoryWindow(currentPath).Show();
+    }
+
     private async void SaveAsButton_Click(object? sender, RoutedEventArgs e)
     {
         await SaveAsAsync();

@@ -41,9 +41,9 @@ speedrun.com has no split lists, so the splits themselves are still typed by you
 
 ## Project layout
 
-- `Models/` - the split file data (`SplitFile`, `SplitRow`) and the speedrun.com data classes.
+- `Models/` - the split file data (`SplitFile`, `SplitRow`, `RunHistory`) and the speedrun.com data classes.
 - `Services/` - talking to speedrun.com (`SpeedrunApi`) and time text handling (`TimeFormat`).
-- `Views/` - the windows: `StartWindow` (pick what to edit), `SplitsEditorWindow`, `ThemeEditorWindow`, `LayoutEditorWindow`, `SpeedrunWindow`.
+- `Views/` - the windows: `StartWindow` (pick what to edit), `SplitsEditorWindow`, `ThemeEditorWindow`, `LayoutEditorWindow`, `RunHistoryWindow`, `SpeedrunWindow`.
 - `App.axaml`, `Program.cs` - app startup.
 - `Assets/` - the app icon (SVG plus 256, 128, 64 and 32 px PNGs).
 
@@ -56,3 +56,10 @@ File pickers open in `~/.config/libresplit/splits`, `themes` and `layouts`.
   Saving writes `~/.config/libresplit/themes/<name>/<name>.css` (or `<name>-<variant>.css`). Your own CSS is kept;
   the colors live in a marked block at the end of the file. Then set "Theme name" in LibreSplit's settings.
 - **Layout editor**: a table of components (on/off, order) and a key/value table of each component's settings.
+
+## Run history
+
+In the splits editor, **Run history…** (save the splits file first) lists every attempt LibreSplit recorded for that file,
+newest first. Select attempts, click **Remove selected**, then **Save**. This is how you get rid of test runs that skew
+the Average comparison. The history is the folder named like the splits file (next to it, or in `~/.config/libresplit/runs`).
+Each changed day file keeps a `.json.bak` copy of its old version. Restart LibreSplit afterwards so the average is reloaded.

@@ -15,6 +15,7 @@
       <Button Content="Save" Click="SaveButton_Click" />
       <Button Content="Save as…" Click="SaveAsButton_Click" />
       <Button Content="Fill from speedrun.com…" Click="SpeedrunButton_Click" Margin="24,0,0,0" />
+      <Button Content="Run history…" Click="HistoryButton_Click" />
     </StackPanel>
 
     <!-- Main fields -->
